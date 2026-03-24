@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WatremIA — Politique Commerciale</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #c9a84c;
+    --gold-light: #e8d199;
+    --rust: #8b3a2a;
+    --teal: #1a4a4a;
+    --teal-light: #2d7070;
+    --mist: #8fa8a8;
+    --border: rgba(10,10,15,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .container { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    padding: 20px 28px;
+    background: #0d3535;
+    border-radius: 6px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 24px rgba(13,53,53,0.18);
+  }
+
+  .logo-area h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .logo-area h1 span { color: var(--gold); }
+
+  .logo-area p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--mist);
+    margin-top: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    background: rgba(201,168,76,0.18);
+    color: #e8d199;
+    border: 1px solid rgba(201,168,76,0.4);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Steps indicator */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .step {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist);
+    background: var(--cream);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .step:last-child { border-right: none; }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step.active { background: var(--teal); color: #fff; }
+  .step.active .step-num { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); }
+  .step.done { color: var(--gold); }
+  .step.done .step-num { border-color: var(--gold); color: var(--gold); }
+
+  /* Panels */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px;
+    margin-bottom: 24px;
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .panel.visible { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .panel-subtitle {
+    font-size: 13px;
+    color: var(--mist);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  /* Form fields */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .field-full { grid-column: 1 / -1; }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--teal-light);
+    background: #fff;
+  }
+
+  .field textarea { resize: vertical; min-height: 90px; }
+
+  /* Section dividers in form */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 16px 0 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+  /* Progress / Loading */
+  .progress-wrap {
+    margin: 28px 0;
+    display: none;
+  }
+  .progress-wrap.visible { display: block; }
+
+  .progress-bar-bg {
+    height: 3px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  .progress-steps { display: flex; flex-direction: column; gap: 8px; }
+
+  .progress-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px; color: var(--mist);
+    transition: color 0.3s;
+  }
+
+  .progress-item.active { color: var(--ink); font-weight: 500; }
+  .progress-item.done { color: var(--teal); }
+
+  .progress-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .progress-item.active .progress-dot { background: var(--gold); animation: pulse 1s infinite; }
+  .progress-item.done .progress-dot { background: var(--teal); }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+
+  /* Result display */
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .result-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .meta-card {
+    background: var(--cream);
+    border-radius: 3px;
+    padding: 16px;
+  }
+
+  .meta-card .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 6px;
+  }
+
+  .meta-card .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* Preview box */
+  .preview-box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .preview-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .preview-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .d-red { background: #e05555; }
+  .d-yellow { background: #e0c055; }
+  .d-green { background: #55c07a; }
+
+  .preview-content {
+    padding: 28px 32px;
+    font-size: 13px;
+    line-height: 1.75;
+    max-height: 520px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+
+  .preview-content::-webkit-scrollbar { width: 4px; }
+  .preview-content::-webkit-scrollbar-track { background: transparent; }
+  .preview-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Download area */
+  .download-area {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    border-radius: 4px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .download-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .download-info p { color: rgba(255,255,255,0.65); font-size: 13px; }
+
+  /* Error */
+  .error-box {
+    background: #fff0ee;
+    border: 1px solid #f0b8b0;
+    border-radius: 3px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--rust);
+    display: none;
+    margin-top: 16px;
+  }
+
+  .error-box.visible { display: block; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .steps { flex-direction: column; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .panel { padding: 24px 20px; }
+  }
+
+  /* Scrollbar global */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── LEGAL STYLES ───────────────────────────────────── */
+
+  /* RGPD Modal overlay */
+  .rgpd-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(10,10,15,0.72);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .rgpd-overlay.hidden { display: none; }
+
+  .rgpd-modal {
+    background: #fff;
+    border-radius: 6px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  }
+
+  .rgpd-modal-header {
+    background: var(--teal);
+    color: #fff;
+    padding: 24px 32px 20px;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .rgpd-modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .rgpd-modal-header p {
+    font-size: 12px;
+    font-weight: 300;
+    opacity: 0.8;
+    letter-spacing: 0.06em;
+  }
+
+  .rgpd-modal-body { padding: 28px 32px; }
+
+  .rgpd-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rgpd-section:last-of-type { border-bottom: none; margin-bottom: 0; }
+
+  .rgpd-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rgpd-section p, .rgpd-section li {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #3a3a3a;
+  }
+
+  .rgpd-section ul { padding-left: 18px; }
+  .rgpd-section li { margin-bottom: 4px; }
+
+  .rgpd-section a { color: var(--teal-light); text-decoration: underline; }
+
+  .rgpd-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--cream);
+    border-radius: 4px;
+    margin-top: 12px;
+    cursor: pointer;
+  }
+
+  .rgpd-checkbox-row input[type="checkbox"] {
+    width: 18px; height: 18px;
+    margin-top: 1px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .rgpd-checkbox-row label {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .rgpd-modal-footer {
+    padding: 20px 32px 28px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+  }
+
+  /* AI Transparency banner */
+  .ai-notice {
+    background: #fffbe6;
+    border: 1px solid #e8d45a;
+    border-radius: 4px;
+    padding: 12px 18px;
+    font-size: 12px;
+    color: #5a4a00;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .ai-notice .ai-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Legal disclaimer bar at bottom of interface */
+  .legal-footer {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 24px;
+    font-size: 11px;
+    color: var(--mist);
+    line-height: 1.7;
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .legal-footer strong { color: var(--ink); }
+  .legal-footer a { color: var(--teal-light); text-decoration: underline; cursor: pointer; }
+
+  /* Secret des affaires warning in form */
+  .secret-warning {
+    background: #f0f6ff;
+    border: 1px solid #b0c8e8;
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #1a3a5a;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* RGPD badge shown after consent */
+  .consent-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    margin-left: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     RGPD / LEGAL CONSENT MODAL  (shown on first load)
+     ══════════════════════════════════════════════════════ -->
+<div class="rgpd-overlay" id="rgpdOverlay">
+  <div class="rgpd-modal" role="dialog" aria-modal="true" aria-labelledby="rgpdTitle">
+
+    <div class="rgpd-modal-header">
+      <h2 id="rgpdTitle">⚖️ Informations légales & Consentement</h2>
+      <p>À lire avant d'utiliser cet outil — Conformité RGPD · AI Act · Secret des affaires</p>
+    </div>
+
+    <div class="rgpd-modal-body">
+
+      <div class="rgpd-section">
+        <h3>🤖 Transparence sur l'Intelligence Artificielle</h3>
+        <p>Cet outil utilise le modèle d'IA <strong>Claude (Anthropic)</strong> pour générer automatiquement une politique commerciale. Conformément à l'<strong>AI Act européen (Règlement UE 2024/1689)</strong> et à son article 50, vous êtes informé(e) que :</p>
+        <ul>
+          <li>Le contenu produit est <strong>entièrement généré par une intelligence artificielle</strong></li>
+          <li>Ce document <strong>ne constitue pas un conseil professionnel</strong> (financier, juridique, comptable ou stratégique)</li>
+          <li>Il doit être <strong>relu, validé et assumé par un professionnel qualifié</strong> avant toute prise de décision</li>
+          <li>L'IA peut produire des erreurs, omissions ou recommandations inadaptées à votre situation réelle</li>
+        </ul>
+      </div>
+
+      <div class="rgpd-section">
+        <h3>🔒 Traitement des données — RGPD (Règlement UE 2016/679)</h3>
+        <p>Les données que vous saisissez (données financières, secteur, zone géographique…) sont <strong>transmises à l'API d'Anthropic</strong> pour générer l'analyse. Vous êtes informé(e) que :</p>
+        <ul>
+          <li><strong>Responsable du traitement :</strong> Anthropic, PBC — San Francisco, CA, États-Unis</li>
+          <li><strong>Finalité :</strong> génération de contenu textuel par modèle de langage</li>
+          <li><strong>Base légale :</strong> exécution du service (art. 6.1.b RGPD) sur la base de votre consentement explicite</li>
+          <li><strong>Transfert hors UE :</strong> les données peuvent être traitées sur des serveurs situés aux États-Unis, dans le cadre du Data Privacy Framework UE-USA</li>
+          <li><strong>Conservation :</strong> selon la <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">politique de confidentialité d'Anthropic</a></li>
+          <li><strong>Droits :</strong> accès, rectification, effacement, portabilité — à exercer auprès d'Anthropic</li>
+          <li>Aucune donnée n'est stockée localement ou transmise à un tiers autre qu'Anthropic par cet outil</li>
+        </ul>
+      </div>
+
+      <div class="rgpd-section">
+        <h3>🏢 Secret des affaires (Loi du 30 juillet 2018 / Directive UE 2016/943)</h3>
+        <p>Les données financières que vous saisissez peuvent constituer des <strong>informations confidentielles protégées par le secret des affaires</strong>. En les transmettant à l'API Anthropic, vous acceptez que ces données quittent votre périmètre de confidentialité interne. Recommandations :</p>
+        <ul>
+          <li>N'utilisez pas cet outil pour des données soumises à des accords de confidentialité (NDA) stricts</li>
+          <li>Vous pouvez saisir des <strong>données anonymisées ou agrégées</strong> si votre politique interne l'exige</li>
+          <li>L'outil ne garantit pas la confidentialité des données saisies vis-à-vis d'Anthropic</li>
+        </ul>
+      </div>
+
+      <div class="rgpd-section">
+        <h3>⚠️ Limitation de responsabilité</h3>
+        <p>Le document généré est fourni <strong>à titre indicatif uniquement</strong>. L'éditeur de cet outil et Anthropic déclinent toute responsabilité pour les décisions commerciales, financières ou stratégiques prises sur la base de ce document. L'utilisation de ce document engage la seule responsabilité de l'utilisateur.</p>
+      </div>
+
+      <div class="rgpd-section">
+        <h3>📋 Droits d'auteur sur le contenu généré</h3>
+        <p>En droit français, les œuvres générées par IA <strong>ne bénéficient pas automatiquement de la protection du droit d'auteur</strong> (absence d'auteur humain au sens de l'art. L.111-1 CPI). Le document produit appartient à l'utilisateur mais sa protection juridique reste limitée. Il est conseillé de le considérer comme un <strong>document de travail interne</strong>.</p>
+      </div>
+
+      <!-- Checkboxes de consentement -->
+      <div class="rgpd-checkbox-row" onclick="rowClick(event,'chk1'">
+        <input type="checkbox" id="chk1" onchange="checkConsents()" />
+        <label for="chk1" onclick="event.preventDefault()"><strong>J'ai lu et je comprends</strong> que le contenu est généré par une IA (Claude / Anthropic), qu'il ne constitue pas un conseil professionnel et doit être vérifié par un expert qualifié avant toute décision.</label>
+      </div>
+
+      <div class="rgpd-checkbox-row" onclick="rowClick(event,'chk2')">
+        <input type="checkbox" id="chk2" onchange="checkConsents()" />
+        <label for="chk2" onclick="event.preventDefault()"><strong>Je consens</strong> à la transmission de mes données vers l'API Anthropic (serveurs potentiellement situés hors UE) pour la génération du document, conformément à la <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener" onclick="event.stopPropagation()">politique de confidentialité d'Anthropic</a>.</label>
+      </div>
+
+      <div class="rgpd-checkbox-row" onclick="rowClick(event,'chk3')">
+        <input type="checkbox" id="chk3" onchange="checkConsents()" />
+        <label for="chk3" onclick="event.preventDefault()"><strong>Je reconnais</strong> avoir été informé(e) des risques liés au secret des affaires et assume l'entière responsabilité des données que je saisis dans cet outil.</label>
+      </div>
+
+    </div>
+
+    <div class="rgpd-modal-footer">
+      <button class="btn btn-outline" onclick="refuseConsent()">Refuser et quitter</button>
+      <button class="btn btn-primary" id="acceptBtn" onclick="acceptConsent()" disabled style="opacity:0.4;cursor:not-allowed">
+        ✓ J'accepte et je continue
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div class="container">
+
+  <header>
+    <div class="logo-area">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMTEwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjExMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNiODkyMmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNlOGM5NmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojYzlhODRjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93Ij4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMyIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuMiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJhY2tncm91bmQgLS0+CiAgPHJlY3Qgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiMwZDM1MzUiLz4KCiAgPCEtLSBIZXhhZ29uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyLCAxMikiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDMsMS41IDgwLjUsMjIuNSA4MC41LDY0LjUgNDMsODUuNSA1LjUsNjQuNSA1LjUsMjIuNSIKICAgICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0MywxMCA3MiwyNyA3Miw2MSA0Myw3OCAxNCw2MSAxNCwyNyIKICAgICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iMC42IiBvcGFjaXR5PSIwLjQiLz4KCiAgICA8IS0tIFcgbWFyayAtLT4KICAgIDxwb2x5bGluZSBwb2ludHM9IjE4LDI2IDI3LDYyIDM2LDQwIDQzLDU1IDUwLDQwIDU5LDYyIDY4LDI2IgogICAgICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMuNSIgcj0iMyIgZmlsbD0idXJsKCNnb2xkR3JhZCkiLz4KICA8L2c+CgogIDwhLS0gV2F0cmVtSUEg4oCUIG1peGVkIGNhc2UgZm9yIHN0eWxlIC0tPgogIDx0ZXh0IHg9IjExNSIgeT0iNTYiCiAgICAgICAgZm9udC1mYW1pbHk9IidQYWxhdGlubyBMaW5vdHlwZScsICdCb29rIEFudGlxdWEnLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSIzOCIKICAgICAgICBmb250LXdlaWdodD0iNzAwIgogICAgICAgIGxldHRlci1zcGFjaW5nPSI1IgogICAgICAgIGZpbGw9IndoaXRlIj5XYXRyZW08L3RleHQ+CiAgPHRleHQgeD0iMjc4IiB5PSI1NiIKICAgICAgICBmb250LWZhbWlseT0iJ1BhbGF0aW5vIExpbm90eXBlJywgJ0Jvb2sgQW50aXF1YScsIFBhbGF0aW5vLCBHZW9yZ2lhLCBzZXJpZiIKICAgICAgICBmb250LXNpemU9IjM4IgogICAgICAgIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICAgICAgbGV0dGVyLXNwYWNpbmc9IjUiCiAgICAgICAgZmlsbD0idXJsKCNnb2xkR3JhZCkiPklBPC90ZXh0PgoKICA8IS0tIFNlcGFyYXRvciBsaW5lIC0tPgogIDxsaW5lIHgxPSIxMTUiIHkxPSI2OCIgeDI9IjQxNSIgeTI9IjY4IgogICAgICAgIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC42Ii8+CgogIDwhLS0gSU5URUxMSUdFTkNFIENPTU1FUkNJQUxFIOKAlCB3aGl0ZSAtLT4KICA8dGV4dCB4PSIxMTUiIHk9Ijg2IgogICAgICAgIGZvbnQtZmFtaWx5PSInUGFsYXRpbm8gTGlub3R5cGUnLCBHZW9yZ2lhLCBzZXJpZiIKICAgICAgICBmb250LXNpemU9IjEyIgogICAgICAgIGZvbnQtd2VpZ2h0PSI0MDAiCiAgICAgICAgbGV0dGVyLXNwYWNpbmc9IjQuNSIKICAgICAgICBmaWxsPSJ3aGl0ZSIKICAgICAgICBvcGFjaXR5PSIwLjkyIj5JTlRFTExJR0VOQ0UgQ09NTUVSQ0lBTEU8L3RleHQ+Cgo8L3N2Zz4K" alt="WatremIA — Intelligence Commerciale" style="height:64px;width:auto;display:block;" />
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="badge">✦ Powered by Claude AI</div>
+      <span class="consent-badge" id="consentBadge">✓ Consentement RGPD enregistré</span>
+    </div>
+  </header>
+
+  <!-- AI ACT — Transparency notice (permanent) -->
+  <div class="ai-notice">
+    <span class="ai-icon">🤖</span>
+    <span><strong>Contenu généré par Intelligence Artificielle (Claude · Anthropic) — AI Act UE 2024/1689, art. 50.</strong> Ce document est produit automatiquement à titre indicatif. Il ne constitue pas un conseil financier, juridique ou stratégique et doit être validé par un professionnel qualifié avant toute décision. L'utilisateur est seul responsable de son usage.</span>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step active" id="s1">
+      <div class="step-num">1</div>
+      <span>Données financières</span>
+    </div>
+    <div class="step" id="s2">
+      <div class="step-num">2</div>
+      <span>Contexte marché</span>
+    </div>
+    <div class="step" id="s3">
+      <div class="step-num">3</div>
+      <span>Analyse &amp; génération</span>
+    </div>
+    <div class="step" id="s4">
+      <div class="step-num">4</div>
+      <span>Politique PDF</span>
+    </div>
+  </div>
+
+  <!-- PANEL 1: Financial data -->
+  <div class="panel visible" id="panel1">
+    <div class="panel-title">Bilan Comptable</div>
+    <div class="panel-subtitle">Saisir les données financières de l'entreprise pour l'exercice analysé</div>
+
+    <div class="secret-warning">
+      <span>🔒</span>
+      <span><strong>Secret des affaires :</strong> les données saisies sont transmises à l'API Anthropic pour générer l'analyse. Si vos données sont couvertes par un accord de confidentialité (NDA) ou une politique interne stricte, envisagez de saisir des valeurs agrégées ou anonymisées.</span>
+    </div>
+
+    <div class="section-label">Informations générales</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Nom de l'entreprise</label>
+        <input type="text" id="company" placeholder="Ex: Maison Dupont SAS" />
+      </div>
+      <div class="field">
+        <label>Secteur d'activité</label>
+        <select id="sector">
+          <option value="">— Sélectionner —</option>
+          <option>Grande distribution / Alimentation</option>
+          <option>Mode & Textile</option>
+          <option>Électronique & High-tech</option>
+          <option>Cosmétique & Beauté</option>
+          <option>BTP & Matériaux</option>
+          <option>Automobile & Mobilité</option>
+          <option>Santé & Pharmacie</option>
+          <option>Agriculture & Agroalimentaire</option>
+          <option>Tourisme & Hôtellerie</option>
+          <option>Industrie manufacturière</option>
+          <option>Services aux entreprises</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Exercice comptable</label>
+        <input type="text" id="year" placeholder="Ex: 2024" />
+      </div>
+      <div class="field">
+        <label>Zone géographique principale</label>
+        <select id="zone">
+          <option value="">— Sélectionner —</option>
+          <option>France métropolitaine</option>
+          <option>Union Européenne</option>
+          <option>Afrique subsaharienne</option>
+          <option>Afrique du Nord / Maghreb</option>
+          <option>Moyen-Orient</option>
+          <option>Asie-Pacifique</option>
+          <option>Amériques</option>
+          <option>International / Multi-zones</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-label">Compte de résultat (en €)</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Chiffre d'affaires</label>
+        <input type="number" id="ca" placeholder="Ex: 5000000" />
+      </div>
+      <div class="field">
+        <label>Coût des marchandises vendues</label>
+        <input type="number" id="cmv" placeholder="Ex: 3200000" />
+      </div>
+      <div class="field">
+        <label>Charges d'exploitation</label>
+        <input type="number" id="charges" placeholder="Ex: 900000" />
+      </div>
+      <div class="field">
+        <label>Résultat net</label>
+        <input type="number" id="resultat" placeholder="Ex: 450000" />
+      </div>
+    </div>
+
+    <div class="section-label">Bilan — Actif circulant (en €)</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Valeur des stocks</label>
+        <input type="number" id="stocks" placeholder="Ex: 800000" />
+      </div>
+      <div class="field">
+        <label>Créances clients</label>
+        <input type="number" id="creances" placeholder="Ex: 350000" />
+      </div>
+      <div class="field">
+        <label>Trésorerie disponible</label>
+        <input type="number" id="tresorerie" placeholder="Ex: 420000" />
+      </div>
+      <div class="field">
+        <label>Dettes fournisseurs</label>
+        <input type="number" id="dettes" placeholder="Ex: 600000" />
+      </div>
+    </div>
+
+    <div class="section-label">Performance stocks</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Rotation des stocks (jours)</label>
+        <input type="number" id="rotation" placeholder="Ex: 45" />
+      </div>
+      <div class="field">
+        <label>Taux de rupture (%)</label>
+        <input type="number" id="rupture" placeholder="Ex: 3.5" />
+      </div>
+      <div class="field field-full">
+        <label>Catégories de produits principales</label>
+        <input type="text" id="produits" placeholder="Ex: Conserves, Surgelés, Produits frais, Boissons" />
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goToStep2()">
+        Étape suivante → Contexte marché
+      </button>
+    </div>
+    <div class="error-box" id="err1">Veuillez renseigner au minimum le nom de l'entreprise, le secteur et les données financières clés.</div>
+  </div>
+
+  <!-- PANEL 2: Market context -->
+  <div class="panel" id="panel2">
+    <div class="panel-title">Contexte Économique & Marché</div>
+    <div class="panel-subtitle">Paramétrer l'analyse environnementale pour anticiper les tendances</div>
+
+    <div class="section-label">Niveau de vie & comportement consommateur</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Tendance du pouvoir d'achat</label>
+        <select id="pouvoir_achat">
+          <option value="forte_hausse">Forte hausse (+5% et +)</option>
+          <option value="hausse">Hausse modérée (+1% à +5%)</option>
+          <option value="stable" selected>Stable (0% à +1%)</option>
+          <option value="baisse">Baisse modérée (-1% à -5%)</option>
+          <option value="forte_baisse">Forte baisse (-5% et -)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Taux d'inflation estimé (%)</label>
+        <input type="number" id="inflation" placeholder="Ex: 3.2" step="0.1" />
+      </div>
+      <div class="field">
+        <label>Segment clientèle cible</label>
+        <select id="segment">
+          <option>Populaire / Budget</option>
+          <option>Intermédiaire</option>
+          <option selected>Multi-segments</option>
+          <option>Premium</option>
+          <option>Luxe</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Taux de chômage zone (estimé %)</label>
+        <input type="number" id="chomage" placeholder="Ex: 7.3" step="0.1" />
+      </div>
+    </div>
+
+    <div class="section-label">Événements internationaux & risques</div>
+    <div class="field-grid">
+      <div class="field field-full">
+        <label>Événements géopolitiques / économiques majeurs</label>
+        <textarea id="events" placeholder="Ex: Tensions commerciales USA-Chine sur les composants électroniques, instabilité au Moyen-Orient affectant les prix de l'énergie, sécheresse en Amérique du Sud impactant les matières premières agricoles..."></textarea>
+      </div>
+      <div class="field">
+        <label>Risque sur chaîne d'approvisionnement</label>
+        <select id="supply_risk">
+          <option value="faible">Faible</option>
+          <option value="modere" selected>Modéré</option>
+          <option value="eleve">Élevé</option>
+          <option value="critique">Critique</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Volatilité des prix matières premières</label>
+        <select id="volatilite">
+          <option value="faible">Faible</option>
+          <option value="moderee" selected>Modérée</option>
+          <option value="elevee">Élevée</option>
+          <option value="tres_elevee">Très élevée</option>
+        </select>
+      </div>
+      <div class="field field-full">
+        <label>Tendances de consommation émergentes</label>
+        <textarea id="tendances" placeholder="Ex: Montée du commerce local et circuits courts, sensibilité accrue aux prix, boom du e-commerce, demande de produits bio malgré la contrainte budgétaire..."></textarea>
+      </div>
+    </div>
+
+    <div class="section-label">🌦 Météorologie & Climat — Impact sur l'activité</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Saison dominante de l'exercice</label>
+        <select id="saison">
+          <option value="printemps">Printemps (Mars–Mai)</option>
+          <option value="ete">Été (Juin–Août)</option>
+          <option value="automne">Automne (Sept–Nov)</option>
+          <option value="hiver" selected>Hiver (Déc–Fév)</option>
+          <option value="annee_complete">Année complète</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tendance climatique prévisible</label>
+        <select id="climat_tendance">
+          <option value="normal">Normale / Saisonnière habituelle</option>
+          <option value="chaud_sec">Période chaude et sèche</option>
+          <option value="froid_humide">Période froide et humide</option>
+          <option value="canicule">Canicule / Chaleur extrême</option>
+          <option value="grand_froid">Grand froid / Vague de froid</option>
+          <option value="precipitations">Précipitations importantes / Inondations</option>
+          <option value="tempetes">Tempêtes / Événements extrêmes</option>
+          <option value="secheresse">Sécheresse prolongée</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Sensibilité météo du secteur</label>
+        <select id="sensibilite_meteo">
+          <option value="tres_forte">Très forte (Agriculture, Tourisme, BTP…)</option>
+          <option value="forte">Forte (Distribution, Mode, Énergie…)</option>
+          <option value="moderee" selected>Modérée</option>
+          <option value="faible">Faible</option>
+          <option value="negligeable">Négligeable</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Impact météo sur les coûts logistiques</label>
+        <select id="meteo_logistique">
+          <option value="aucun">Aucun impact attendu</option>
+          <option value="faible">Faible (légères perturbations)</option>
+          <option value="modere" selected>Modéré (retards possibles)</option>
+          <option value="fort">Fort (perturbations significatives)</option>
+          <option value="bloquant">Bloquant (interruptions de livraison)</option>
+        </select>
+      </div>
+      <div class="field field-full">
+        <label>Événements météorologiques récents ou prévisibles</label>
+        <textarea id="meteo_events" placeholder="Ex: Été 2024 exceptionnel avec canicule prolongée ayant boosté la demande en climatiseurs et boissons fraîches. Prévisions d'un hiver rigoureux pouvant affecter les transports et augmenter la demande de chauffage et produits chauds. Risque de gel tardif impactant les récoltes de fruits et légumes au printemps..."></textarea>
+      </div>
+      <div class="field">
+        <label>Effet météo sur la demande saisonnière</label>
+        <select id="meteo_demande">
+          <option value="hausse_forte">Hausse forte de la demande prévue</option>
+          <option value="hausse_moderee">Hausse modérée</option>
+          <option value="stable" selected>Demande stable</option>
+          <option value="baisse_moderee">Baisse modérée</option>
+          <option value="baisse_forte">Baisse forte (ex: été froid, hiver doux)</option>
+          <option value="imprevisible">Imprévisible / Volatil</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Risque climatique à long terme (changement climatique)</label>
+        <select id="risque_climatique">
+          <option value="non_concerne">Non concerné</option>
+          <option value="surveillance">En surveillance</option>
+          <option value="modere" selected>Risque modéré identifié</option>
+          <option value="eleve">Risque élevé (filières exposées)</option>
+          <option value="critique">Critique (survie de l'activité en jeu)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-label">Horizon de planification</div>
+    <div class="field-grid">
+      <div class="field">
+        <label>Horizon de la politique commerciale</label>
+        <select id="horizon">
+          <option value="6mois">6 mois</option>
+          <option value="1an" selected>1 an</option>
+          <option value="2ans">2 ans</option>
+          <option value="3ans">3 ans</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Objectif prioritaire</label>
+        <select id="objectif">
+          <option value="croissance">Croissance du CA</option>
+          <option value="marge">Optimisation des marges</option>
+          <option value="resilience" selected>Résilience et sécurisation</option>
+          <option value="expansion">Expansion de marché</option>
+          <option value="reduction">Réduction des coûts</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goToStep1()">← Retour</button>
+      <button class="btn btn-primary" onclick="generatePolicy()">
+        ✦ Générer la Politique Commerciale
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 3: Loading -->
+  <div class="panel" id="panel3">
+    <div class="panel-title">Analyse en cours…</div>
+    <div class="panel-subtitle">L'agent IA analyse votre bilan et les données macroéconomiques pour construire votre politique commerciale</div>
+
+    <div class="progress-wrap visible" id="progressWrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="progress-item" id="pi1">
+          <div class="progress-dot"></div>
+          Analyse du bilan comptable et des ratios financiers
+        </div>
+        <div class="progress-item" id="pi2">
+          <div class="progress-dot"></div>
+          Évaluation du contexte macroéconomique et des risques
+        </div>
+        <div class="progress-item" id="pi3">
+          <div class="progress-dot"></div>
+          Analyse météorologique et impact climatique sur les stocks
+        </div>
+        <div class="progress-item" id="pi4">
+          <div class="progress-dot"></div>
+          Élaboration des recommandations de gestion des stocks
+        </div>
+        <div class="progress-item" id="pi5">
+          <div class="progress-dot"></div>
+          Formulation de la stratégie commerciale &amp; pricing
+        </div>
+        <div class="progress-item" id="pi6">
+          <div class="progress-dot"></div>
+          Rédaction de la politique commerciale complète
+        </div>
+        <div class="progress-item" id="pi7">
+          <div class="progress-dot"></div>
+          Génération du document PDF professionnel
+        </div>
+      </div>
+    </div>
+
+    <div class="error-box" id="err3"></div>
+  </div>
+
+  <!-- PANEL 4: Result -->
+  <div class="panel" id="panel4">
+    <div class="result-header">
+      <div>
+        <div class="panel-title">Politique Commerciale Générée</div>
+        <div class="panel-subtitle" id="resultSubtitle">Rapport complet · Prêt au téléchargement</div>
+      </div>
+    </div>
+
+    <div class="result-meta" id="resultMeta"></div>
+
+    <div class="preview-box">
+      <div class="preview-header">
+        <div class="preview-dot d-red"></div>
+        <div class="preview-dot d-yellow"></div>
+        <div class="preview-dot d-green"></div>
+        <span style="margin-left:8px">Aperçu du document</span>
+      </div>
+      <div class="preview-content" id="previewContent">Chargement de l'aperçu…</div>
+    </div>
+
+    <div class="download-area">
+      <div class="download-info">
+        <h3>Document Word prêt</h3>
+        <p id="pdfInfo">Politique commerciale complète — format Microsoft Word</p>
+      </div>
+      <button class="btn btn-gold" id="downloadBtn" onclick="downloadWord()">
+        ↓ Télécharger Word (.docx)
+      </button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="reset()">← Nouvelle analyse</button>
+    </div>
+  </div>
+
+  <!-- ── LEGAL FOOTER ── -->
+  <div class="legal-footer">
+    <strong>Mentions légales &amp; Limitation de responsabilité</strong><br>
+    Ce document est généré automatiquement par une intelligence artificielle (Claude · Anthropic) à titre <strong>purement indicatif</strong>. Il ne constitue en aucun cas un conseil financier, juridique, comptable ou stratégique au sens des réglementations professionnelles en vigueur. Toute décision prise sur la base de ce document engage la seule responsabilité de l'utilisateur. L'éditeur décline toute responsabilité pour les préjudices directs ou indirects résultant de l'utilisation de ce document. · <strong>RGPD :</strong> données transmises à Anthropic — <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Politique de confidentialité Anthropic</a> · <strong>AI Act UE 2024/1689</strong> · <strong>Loi Secret des affaires 30/07/2018</strong> · <a onclick="document.getElementById('rgpdOverlay').classList.remove('hidden')" style="cursor:pointer">Revoir les informations légales</a>
+  </div>
+
+</div>
+
+<script>
+// ── Legal / RGPD ───────────────────────────────────────
+function rowClick(event, id) {
+  // If the click came directly from the checkbox input, don't toggle again
+  if (event.target.type === 'checkbox') return;
+  const el = document.getElementById(id);
+  el.checked = !el.checked;
+  checkConsents();
+}
+
+function checkConsents() {
+  const allChecked = ['chk1','chk2','chk3'].every(id => document.getElementById(id).checked);
+  const btn = document.getElementById('acceptBtn');
+  btn.disabled = !allChecked;
+  btn.style.opacity = allChecked ? '1' : '0.4';
+  btn.style.cursor  = allChecked ? 'pointer' : 'not-allowed';
+}
+
+function acceptConsent() {
+  document.getElementById('rgpdOverlay').classList.add('hidden');
+  sessionStorage.setItem('rgpd_consent', 'accepted');
+  document.getElementById('consentBadge').style.display = 'inline-flex';
+}
+
+function refuseConsent() {
+  document.getElementById('rgpdOverlay').classList.add('hidden');
+  document.body.innerHTML = `<div style="font-family:sans-serif;text-align:center;padding:80px 24px;color:#555">
+    <div style="font-size:48px;margin-bottom:24px">🔒</div>
+    <h2 style="font-size:22px;margin-bottom:12px;color:#222">Consentement refusé</h2>
+    <p style="max-width:400px;margin:0 auto;line-height:1.7">Vous avez refusé les conditions d'utilisation. L'outil ne peut pas fonctionner sans le consentement au traitement des données par l'API Anthropic.<br><br>Aucune donnée n'a été transmise.</p>
+    <button onclick="location.reload()" style="margin-top:32px;padding:12px 28px;background:#1a4a4a;color:#fff;border:none;border-radius:3px;cursor:pointer;font-size:14px">↩ Retour</button>
+  </div>`;
+}
+
+// Check if consent already given this session
+window.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem('rgpd_consent') === 'accepted') {
+    document.getElementById('rgpdOverlay').classList.add('hidden');
+  }
+});
+
+// ── State ──────────────────────────────────────────────
+let generatedPolicyText = '';
+// pdfBase64 removed
+const logoDataUrl = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMTEwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjExMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNiODkyMmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNlOGM5NmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojYzlhODRjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93Ij4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMyIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuMiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJhY2tncm91bmQgLS0+CiAgPHJlY3Qgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiMwZDM1MzUiLz4KCiAgPCEtLSBIZXhhZ29uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyLCAxMikiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDMsMS41IDgwLjUsMjIuNSA4MC41LDY0LjUgNDMsODUuNSA1LjUsNjQuNSA1LjUsMjIuNSIKICAgICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0MywxMCA3MiwyNyA3Miw2MSA0Myw3OCAxNCw2MSAxNCwyNyIKICAgICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iMC42IiBvcGFjaXR5PSIwLjQiLz4KCiAgICA8IS0tIFcgbWFyayAtLT4KICAgIDxwb2x5bGluZSBwb2ludHM9IjE4LDI2IDI3LDYyIDM2LDQwIDQzLDU1IDUwLDQwIDU5LDYyIDY4LDI2IgogICAgICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMuNSIgcj0iMyIgZmlsbD0idXJsKCNnb2xkR3JhZCkiLz4KICA8L2c+CgogIDwhLS0gV2F0cmVtSUEg4oCUIG1peGVkIGNhc2UgZm9yIHN0eWxlIC0tPgogIDx0ZXh0IHg9IjExNSIgeT0iNTYiCiAgICAgICAgZm9udC1mYW1pbHk9IidQYWxhdGlubyBMaW5vdHlwZScsICdCb29rIEFudGlxdWEnLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSIzOCIKICAgICAgICBmb250LXdlaWdodD0iNzAwIgogICAgICAgIGxldHRlci1zcGFjaW5nPSI1IgogICAgICAgIGZpbGw9IndoaXRlIj5XYXRyZW08L3RleHQ+CiAgPHRleHQgeD0iMjc4IiB5PSI1NiIKICAgICAgICBmb250LWZhbWlseT0iJ1BhbGF0aW5vIExpbm90eXBlJywgJ0Jvb2sgQW50aXF1YScsIFBhbGF0aW5vLCBHZW9yZ2lhLCBzZXJpZiIKICAgICAgICBmb250LXNpemU9IjM4IgogICAgICAgIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICAgICAgbGV0dGVyLXNwYWNpbmc9IjUiCiAgICAgICAgZmlsbD0idXJsKCNnb2xkR3JhZCkiPklBPC90ZXh0PgoKICA8IS0tIFNlcGFyYXRvciBsaW5lIC0tPgogIDxsaW5lIHgxPSIxMTUiIHkxPSI2OCIgeDI9IjQxNSIgeTI9IjY4IgogICAgICAgIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC42Ii8+CgogIDwhLS0gSU5URUxMSUdFTkNFIENPTU1FUkNJQUxFIOKAlCB3aGl0ZSAtLT4KICA8dGV4dCB4PSIxMTUiIHk9Ijg2IgogICAgICAgIGZvbnQtZmFtaWx5PSInUGFsYXRpbm8gTGlub3R5cGUnLCBHZW9yZ2lhLCBzZXJpZiIKICAgICAgICBmb250LXNpemU9IjEyIgogICAgICAgIGZvbnQtd2VpZ2h0PSI0MDAiCiAgICAgICAgbGV0dGVyLXNwYWNpbmc9IjQuNSIKICAgICAgICBmaWxsPSJ3aGl0ZSIKICAgICAgICBvcGFjaXR5PSIwLjkyIj5JTlRFTExJR0VOQ0UgQ09NTUVSQ0lBTEU8L3RleHQ+Cgo8L3N2Zz4K";
+
+// ── Navigation ─────────────────────────────────────────
+function showPanel(n) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('visible'));
+  document.getElementById('panel' + n).classList.add('visible');
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('s' + i);
+    s.classList.remove('active', 'done');
+    if (i < n) s.classList.add('done');
+    else if (i === n) s.classList.add('active');
+  }
+}
+
+function goToStep1() { showPanel(1); }
+
+function goToStep2() {
+  const company = document.getElementById('company').value.trim();
+  const sector  = document.getElementById('sector').value;
+  const ca      = document.getElementById('ca').value;
+  if (!company || !sector || !ca) {
+    document.getElementById('err1').classList.add('visible');
+    return;
+  }
+  document.getElementById('err1').classList.remove('visible');
+  showPanel(2);
+}
+
+// ── Collect form data ──────────────────────────────────
+function collectData() {
+  return {
+    company:       document.getElementById('company').value,
+    sector:        document.getElementById('sector').value,
+    year:          document.getElementById('year').value || new Date().getFullYear(),
+    zone:          document.getElementById('zone').value,
+    ca:            parseFloat(document.getElementById('ca').value) || 0,
+    cmv:           parseFloat(document.getElementById('cmv').value) || 0,
+    charges:       parseFloat(document.getElementById('charges').value) || 0,
+    resultat:      parseFloat(document.getElementById('resultat').value) || 0,
+    stocks:        parseFloat(document.getElementById('stocks').value) || 0,
+    creances:      parseFloat(document.getElementById('creances').value) || 0,
+    tresorerie:    parseFloat(document.getElementById('tresorerie').value) || 0,
+    dettes:        parseFloat(document.getElementById('dettes').value) || 0,
+    rotation:      parseFloat(document.getElementById('rotation').value) || 0,
+    rupture:       parseFloat(document.getElementById('rupture').value) || 0,
+    produits:      document.getElementById('produits').value,
+    pouvoir_achat: document.getElementById('pouvoir_achat').value,
+    inflation:     parseFloat(document.getElementById('inflation').value) || 0,
+    segment:       document.getElementById('segment').value,
+    chomage:       parseFloat(document.getElementById('chomage').value) || 0,
+    events:        document.getElementById('events').value,
+    supply_risk:   document.getElementById('supply_risk').value,
+    volatilite:    document.getElementById('volatilite').value,
+    tendances:     document.getElementById('tendances').value,
+    horizon:            document.getElementById('horizon').value,
+    objectif:           document.getElementById('objectif').value,
+    saison:             document.getElementById('saison').value,
+    climat_tendance:    document.getElementById('climat_tendance').value,
+    sensibilite_meteo:  document.getElementById('sensibilite_meteo').value,
+    meteo_logistique:   document.getElementById('meteo_logistique').value,
+    meteo_events:       document.getElementById('meteo_events').value,
+    meteo_demande:      document.getElementById('meteo_demande').value,
+    risque_climatique:  document.getElementById('risque_climatique').value,
+  };
+}
+
+// ── Progress animation ─────────────────────────────────
+function animateProgress(steps, delays, widths) {
+  steps.forEach((id, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      // Mark previous done
+      if (i > 0) {
+        const prev = document.getElementById(steps[i-1]);
+        if (prev) { prev.classList.remove('active'); prev.classList.add('done'); }
+      }
+      el.classList.add('active');
+      document.getElementById('progressBar').style.width = widths[i] + '%';
+    }, delays[i]);
+  });
+}
+
+// ── Main generation ────────────────────────────────────
+async function generatePolicy() {
+  const data = collectData();
+  showPanel(3);
+
+  const progressIds = ['pi1','pi2','pi3','pi4','pi5','pi6','pi7'];
+  const delays      = [0, 800, 1800, 3000, 4500, 6500, 9000];
+  const widths      = [10, 25, 40, 55, 70, 85, 95];
+  animateProgress(progressIds, delays, widths);
+
+  // ── Computed ratios ──
+  const marge_brute = data.ca > 0 ? ((data.ca - data.cmv) / data.ca * 100).toFixed(1) : 'N/D';
+  const marge_nette = data.ca > 0 ? (data.resultat / data.ca * 100).toFixed(1) : 'N/D';
+  const ratio_stocks = data.ca > 0 ? (data.stocks / (data.ca / 360)).toFixed(0) : 'N/D';
+  const besoin_fdr = (data.stocks + data.creances - data.dettes).toLocaleString('fr-FR');
+  const pouvoir_achat_label = {
+    forte_hausse: 'en forte hausse (+5% et plus)',
+    hausse: 'en hausse modérée (+1% à +5%)',
+    stable: 'stable (0% à +1%)',
+    baisse: 'en baisse modérée (-1% à -5%)',
+    forte_baisse: 'en forte baisse (-5% et plus)',
+  }[data.pouvoir_achat] || data.pouvoir_achat;
+
+  const prompt = `Tu es un expert en stratégie commerciale et en analyse financière. 
+Tu dois rédiger une POLITIQUE COMMERCIALE COMPLÈTE ET PROFESSIONNELLE en français pour l'entreprise suivante.
+
+═══════════════════════════════════════
+DONNÉES DU BILAN COMPTABLE
+═══════════════════════════════════════
+Entreprise : ${data.company}
+Secteur : ${data.sector}
+Exercice : ${data.year}
+Zone géographique : ${data.zone}
+Produits/catégories : ${data.produits}
+
+COMPTE DE RÉSULTAT :
+• Chiffre d'affaires : ${data.ca.toLocaleString('fr-FR')} €
+• Coût des marchandises vendues : ${data.cmv.toLocaleString('fr-FR')} €
+• Charges d'exploitation : ${data.charges.toLocaleString('fr-FR')} €
+• Résultat net : ${data.resultat.toLocaleString('fr-FR')} €
+• Marge brute calculée : ${marge_brute}%
+• Marge nette calculée : ${marge_nette}%
+
+BILAN - ACTIF CIRCULANT :
+• Valeur des stocks : ${data.stocks.toLocaleString('fr-FR')} €
+• Créances clients : ${data.creances.toLocaleString('fr-FR')} €
+• Trésorerie : ${data.tresorerie.toLocaleString('fr-FR')} €
+• Dettes fournisseurs : ${data.dettes.toLocaleString('fr-FR')} €
+• Besoin en fonds de roulement : ${besoin_fdr} €
+
+PERFORMANCE STOCKS :
+• Rotation des stocks : ${data.rotation} jours (calculé : ${ratio_stocks} jours)
+• Taux de rupture : ${data.rupture}%
+
+═══════════════════════════════════════
+CONTEXTE ÉCONOMIQUE & MARCHÉ
+═══════════════════════════════════════
+• Tendance pouvoir d'achat : ${pouvoir_achat_label}
+• Taux d'inflation estimé : ${data.inflation}%
+• Taux de chômage : ${data.chomage}%
+• Segment clientèle : ${data.segment}
+• Risque chaîne d'approvisionnement : ${data.supply_risk}
+• Volatilité matières premières : ${data.volatilite}
+
+ÉVÉNEMENTS INTERNATIONAUX IMPACTANTS :
+${data.events || 'Contexte international standard sans événement majeur identifié.'}
+
+TENDANCES DE CONSOMMATION :
+${data.tendances || 'Tendances classiques du secteur.'}
+
+═══════════════════════════════════════
+DONNÉES MÉTÉOROLOGIQUES & CLIMATIQUES
+═══════════════════════════════════════
+• Saison dominante de l'exercice : ${data.saison}
+• Tendance climatique prévisible : ${data.climat_tendance}
+• Sensibilité météorologique du secteur : ${data.sensibilite_meteo}
+• Impact météo sur la logistique/transport : ${data.meteo_logistique}
+• Effet prévisible sur la demande saisonnière : ${data.meteo_demande}
+• Risque climatique à long terme : ${data.risque_climatique}
+
+ÉVÉNEMENTS MÉTÉOROLOGIQUES NOTABLES :
+${data.meteo_events || 'Conditions météorologiques standard pour la saison, sans événement exceptionnel signalé.'}
+
+═══════════════════════════════════════
+PARAMÈTRES DE LA POLITIQUE
+═══════════════════════════════════════
+• Horizon de planification : ${data.horizon}
+• Objectif prioritaire : ${data.objectif}
+
+═══════════════════════════════════════
+STRUCTURE REQUISE DU DOCUMENT
+═══════════════════════════════════════
+
+Rédige une politique commerciale structurée avec EXACTEMENT ces sections, chacune développée en profondeur avec des recommandations concrètes et chiffrées :
+
+1. SYNTHÈSE EXÉCUTIVE
+   - Diagnostic financier express (3-4 indicateurs clés commentés)
+   - Principaux enjeux identifiés
+   - Recommandations prioritaires (top 3)
+
+2. DIAGNOSTIC FINANCIER APPROFONDI
+   - Analyse de la rentabilité (marges, évolution)
+   - Analyse de la liquidité et du BFR
+   - Analyse de la performance des stocks (rotation, rupture, valorisation)
+   - Points forts et vulnérabilités identifiés
+
+3. ANALYSE DE L'ENVIRONNEMENT MACROÉCONOMIQUE
+   - Impact du niveau de vie et du pouvoir d'achat sur la demande
+   - Analyse des événements internationaux et leurs effets sectoriels
+   - Risques et opportunités identifiés
+   - Scénarios d'évolution prévisibles (optimiste / central / pessimiste)
+
+4. ANALYSE MÉTÉOROLOGIQUE ET CLIMATIQUE
+   - Impact des conditions climatiques actuelles et prévisibles sur l'activité (saison : ${data.saison}, tendance : ${data.climat_tendance})
+   - Effet sur la demande : variations saisonnières météo-dépendantes par catégorie de produits
+   - Impact sur la chaîne logistique et les approvisionnements (risque : ${data.meteo_logistique})
+   - Ajustement des stocks selon les scénarios météo (météo favorable / météo défavorable / événement extrême)
+   - Risques climatiques à long terme et adaptation de la politique commerciale (niveau : ${data.risque_climatique})
+   - Recommandations opérationnelles : constitution de stocks tampon météo-sensibles, diversification des fournisseurs selon les zones climatiques
+
+5. STRATÉGIE DE GESTION DES STOCKS
+   - Niveaux de stock recommandés par catégorie de produits
+   - Politique de stock de sécurité (calculs et justifications)
+   - Gestion anticipatoire selon les scénarios macroéconomiques
+   - Indicateurs de pilotage des stocks (KPIs cibles)
+   - Plan d'action pour réduire le taux de rupture
+
+6. POLITIQUE TARIFAIRE ET COMMERCIALE
+   - Stratégie de prix adaptée au contexte inflation/pouvoir d'achat
+   - Politique de marges par segment de produits
+   - Conditions commerciales recommandées (délais fournisseurs, remises)
+   - Adaptations aux tendances de consommation identifiées
+
+7. PLAN D'ACTION OPÉRATIONNEL
+   - Actions prioritaires à 0-3 mois
+   - Actions à 3-6 mois
+   - Actions à 6-12 mois (ou horizon défini)
+   - Budget estimatif des actions clés
+   - Responsables et ressources nécessaires
+
+8. GESTION DES RISQUES ET PLANS DE CONTINGENCE
+   - Matrice des risques (probabilité × impact)
+   - Plan de contingence pour chaque risque majeur
+   - Indicateurs d'alerte précoce
+
+9. TABLEAU DE BORD ET INDICATEURS DE PERFORMANCE
+   - KPIs financiers à suivre (avec cibles chiffrées)
+   - KPIs commerciaux et stocks
+   - Fréquence de révision de la politique
+
+INSTRUCTIONS DE RÉDACTION :
+- Utilise un ton professionnel et précis
+- Inclus des chiffres concrets et des fourchettes de recommandations
+- Fais des liens explicites entre les données financières fournies et tes recommandations
+- Intègre les événements internationaux ET météorologiques dans tes analyses
+- Adapte systématiquement tes recommandations au secteur ${data.sector}
+- Le document doit faire environ 3000-4000 mots
+- Utilise des sous-titres clairs avec des tirets (—) pour structurer
+- Commence directement par "POLITIQUE COMMERCIALE" sans introduction méta
+- IMPORTANT : en toute première ligne avant le titre, inscris exactement ce texte sur une ligne séparée : "⚠️ Document généré par Intelligence Artificielle (Claude · Anthropic) — à titre indicatif uniquement. Ne constitue pas un conseil professionnel. Doit être validé par un expert qualifié avant toute décision."`;
+
+  try {
+    const response = await fetch("/.netlify/functions/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+
+    if (!response.ok) {
+      const errBody = await response.text();
+      throw new Error(`Erreur serveur (${response.status}) : ${errBody}`);
+    }
+    const result = await response.json();
+    generatedPolicyText = result.text || '';
+
+    // Finish progress
+    setTimeout(() => {
+      const last = document.getElementById('pi7');
+      if (last) { last.classList.remove('active'); last.classList.add('done'); }
+      document.getElementById('progressBar').style.width = '100%';
+    }, 10000);
+
+    // Generate PDF via backend
+    setTimeout(() => generatePDF(data, generatedPolicyText), 10500);
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById('err3').textContent = 'Erreur lors de la génération : ' + err.message + ' — Vérifiez votre connexion et réessayez.';
+    document.getElementById('err3').classList.add('visible');
+  }
+}
+
+// ── Generate PDF via backend ───────────────────────────
+async function generatePDF(data, policyText) {
+  // Calcul local des KPIs — pas besoin d'un 2ème appel API
+  const marge_brute = data.ca > 0 ? ((data.ca - data.cmv) / data.ca * 100).toFixed(1) : 'N/D';
+  const marge_nette = data.ca > 0 ? (data.resultat / data.ca * 100).toFixed(1) : 'N/D';
+  const bfr = data.stocks + data.creances - data.dettes;
+  const risque = data.supply_risk === 'critique' ? 'Critique'
+    : data.supply_risk === 'eleve' ? 'Élevé'
+    : data.supply_risk === 'modere' ? 'Modéré' : 'Faible';
+
+  const meta = {
+    kpi1: { label: 'Marge brute',     valeur: marge_brute + '%' },
+    kpi2: { label: 'Marge nette',     valeur: marge_nette + '%' },
+    kpi3: { label: 'BFR',             valeur: bfr.toLocaleString('fr-FR') + ' €' },
+    kpi4: { label: 'Taux rupture',    valeur: data.rupture + '%' },
+    risque_global: risque,
+    horizon: data.horizon,
+    objectif: data.objectif
+  };
+
+  displayResults(data, policyText, meta);
+}
+// ── Display results ────────────────────────────────────
+function displayResults(data, policy, meta) {
+  showPanel(4);
+  document.getElementById('resultSubtitle').textContent =
+    `${data.company} · Exercice ${data.year} · ${data.sector}`;
+
+  // KPIs
+  const marge_brute = data.ca > 0 ? ((data.ca - data.cmv) / data.ca * 100).toFixed(1) + '%' : 'N/D';
+  const kpis = meta ? [
+    { label: meta.kpi1.label, value: meta.kpi1.valeur },
+    { label: meta.kpi2.label, value: meta.kpi2.valeur },
+    { label: meta.kpi3.label, value: meta.kpi3.valeur },
+    { label: meta.kpi4.label, value: meta.kpi4.valeur },
+    { label: 'Risque global', value: meta.risque_global },
+    { label: 'Horizon', value: meta.horizon },
+  ] : [
+    { label: 'Marge brute', value: marge_brute },
+    { label: 'Stocks', value: data.stocks.toLocaleString('fr-FR') + ' €' },
+    { label: 'Trésorerie', value: data.tresorerie.toLocaleString('fr-FR') + ' €' },
+    { label: 'Rotation', value: data.rotation + ' jours' },
+    { label: 'Horizon', value: data.horizon },
+    { label: 'Objectif', value: data.objectif },
+  ];
+
+  document.getElementById('resultMeta').innerHTML = kpis.map(k => `
+    <div class="meta-card">
+      <div class="label">${k.label}</div>
+      <div class="value">${k.value}</div>
+    </div>`).join('');
+
+  // Preview
+  document.getElementById('previewContent').textContent = policy;
+
+  // PDF info
+  document.getElementById('pdfInfo').textContent =
+    `${data.company} · ${data.sector} · ${data.year} · ${data.horizon}`;
+
+  generatedPolicyText = policy;
+}
+
+// ── Build HTML document for PDF-like download ──────────
+function buildHTMLDocument(data, policy, meta) {
+  const date = new Date().toLocaleDateString('fr-FR', { year:'numeric', month:'long', day:'numeric' });
+  const marge_brute = data.ca > 0 ? ((data.ca - data.cmv) / data.ca * 100).toFixed(1) : 'N/D';
+  const marge_nette = data.ca > 0 ? (data.resultat / data.ca * 100).toFixed(1) : 'N/D';
+  const bfr = (data.stocks + data.creances - data.dettes).toLocaleString('fr-FR');
+
+  // Format policy text into HTML
+  const formattedPolicy = policy
+    .replace(/^(POLITIQUE COMMERCIALE.*)/gm, '<h1 class="doc-title">$1</h1>')
+    .replace(/^(\d+\.\s+[A-ZÀÂÇÉÈÊËÎÏÔÛÙÜŸ][A-ZÀÂÇÉÈÊËÎÏÔÛÙÜŸ\s&]+)$/gm, '<h2 class="section-title">$1</h2>')
+    .replace(/^([—–\-]\s+.+)$/gm, '<div class="bullet">$1</div>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>');
+
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Politique Commerciale — ${data.company}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 11.5pt;
+    line-height: 1.75;
+    color: #1a1a1a;
+    background: #fff;
+    padding: 0;
+  }
+  .cover {
+    background: #0a2a2a;
+    color: #fff;
+    padding: 80px 72px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+  }
+  .cover .eyebrow {
+    font-family: 'Source Serif 4', serif;
+    font-size: 9pt;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36pt;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .cover .company-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    font-weight: 400;
+    color: #c9a84c;
+    margin-bottom: 32px;
+  }
+  .cover .meta-row {
+    display: flex; gap: 32px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+    margin-top: 8px;
+  }
+  .cover .meta-item { font-size: 9pt; font-weight: 300; color: rgba(255,255,255,0.7); }
+  .cover .meta-item strong { display: block; color: #fff; font-weight: 500; font-size: 10pt; margin-bottom: 2px; }
+
+  .kpi-strip {
+    background: #f5f0e8;
+    border-bottom: 3px solid #c9a84c;
+    padding: 24px 72px;
+    display: flex;
+    gap: 0;
+  }
+  .meteo-strip {
+    background: #e8f0f0;
+    border-bottom: 1px solid #b0cece;
+    padding: 14px 72px;
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .meteo-item {
+    flex: 1;
+    min-width: 120px;
+    padding: 0 20px 0 0;
+    border-right: 1px solid rgba(26,74,74,0.15);
+  }
+  .meteo-item:last-child { border-right: none; padding-right: 0; }
+  .meteo-item .m-label {
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1a4a4a;
+    margin-bottom: 3px;
+  }
+  .meteo-item .m-val {
+    font-size: 9.5pt;
+    font-weight: 500;
+    color: #0a2a2a;
+  }
+  .kpi-item {
+    flex: 1;
+    padding: 0 24px 0 0;
+    border-right: 1px solid rgba(0,0,0,0.1);
+  }
+  .kpi-item:last-child { border-right: none; padding-right: 0; }
+  .kpi-item .kpi-label {
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1a4a4a;
+    margin-bottom: 4px;
+  }
+  .kpi-item .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #0a0a0f;
+    line-height: 1;
+  }
+
+  .content { padding: 48px 72px 72px; }
+
+  .doc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24pt;
+    font-weight: 900;
+    color: #0a2a2a;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #c9a84c;
+    padding-bottom: 16px;
+    display: none; /* handled by cover */
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #0a2a2a;
+    margin: 40px 0 16px;
+    padding-left: 16px;
+    border-left: 4px solid #c9a84c;
+  }
+
+  p { margin-bottom: 14px; color: #2a2a2a; }
+  .bullet {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    color: #2a2a2a;
+  }
+  .bullet::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: #c9a84c;
+  }
+
+  .footer-bar {
+    background: #0a2a2a;
+    color: rgba(255,255,255,0.5);
+    font-size: 8pt;
+    padding: 16px 72px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 48px;
+  }
+  .footer-bar span { color: rgba(255,255,255,0.8); }
+
+  @media print {
+    body { font-size: 10pt; }
+    .cover { padding: 60px 56px; }
+    .kpi-strip { padding: 20px 56px; }
+    .content { padding: 36px 56px 56px; }
+    .footer-bar { padding: 12px 56px; }
+    h2.section-title { break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div style="margin-bottom:20px;">
+    <img src="${logoDataUrl}" alt="WatremIA" style="height:44px;width:auto;display:block;opacity:0.95;" />
+  </div>
+  <div class="eyebrow">Document stratégique confidentiel</div>
+  <h1>Politique<br>Commerciale</h1>
+  <div class="company-name">${data.company}</div>
+  <div class="meta-row">
+    <div class="meta-item"><strong>Secteur</strong>${data.sector}</div>
+    <div class="meta-item"><strong>Exercice</strong>${data.year}</div>
+    <div class="meta-item"><strong>Zone</strong>${data.zone || 'N/D'}</div>
+    <div class="meta-item"><strong>Horizon</strong>${data.horizon}</div>
+    <div class="meta-item"><strong>Émis le</strong>${date}</div>
+    <div class="meta-item"><strong>Généré par</strong>Agent IA · Claude</div>
+  </div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi-item">
+    <div class="kpi-label">CA Exercice</div>
+    <div class="kpi-val">${(data.ca/1000).toFixed(0)}K €</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-label">Marge Brute</div>
+    <div class="kpi-val">${marge_brute}%</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-label">Marge Nette</div>
+    <div class="kpi-val">${marge_nette}%</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-label">Stocks</div>
+    <div class="kpi-val">${(data.stocks/1000).toFixed(0)}K €</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-label">BFR</div>
+    <div class="kpi-val">${bfr} €</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-label">Rotation</div>
+    <div class="kpi-val">${data.rotation}j</div>
+  </div>
+</div>
+
+<div class="meteo-strip">
+  <div class="meteo-item">
+    <div class="m-label">🌤 Saison</div>
+    <div class="m-val">${data.saison || 'N/D'}</div>
+  </div>
+  <div class="meteo-item">
+    <div class="m-label">🌡 Tendance climatique</div>
+    <div class="m-val">${data.climat_tendance || 'N/D'}</div>
+  </div>
+  <div class="meteo-item">
+    <div class="m-label">📦 Impact logistique</div>
+    <div class="m-val">${data.meteo_logistique || 'N/D'}</div>
+  </div>
+  <div class="meteo-item">
+    <div class="m-label">📈 Effet demande</div>
+    <div class="m-val">${data.meteo_demande || 'N/D'}</div>
+  </div>
+  <div class="meteo-item">
+    <div class="m-label">🌍 Risque climatique LT</div>
+    <div class="m-val">${data.risque_climatique || 'N/D'}</div>
+  </div>
+</div>
+
+<div class="content">
+  <p>${formattedPolicy}</p>
+</div>
+
+<div class="footer-bar">
+  <span>${data.company} — Politique Commerciale ${data.year}</span>
+  <span>Document généré par IA (Claude · Anthropic) · ${date} · Usage interne</span>
+</div>
+
+<div style="background:#fffbe6;border-top:2px solid #e8d45a;padding:20px 72px;font-family:'Source Serif 4',Georgia,serif;font-size:9pt;line-height:1.7;color:#5a4a00;">
+  <strong>⚠️ AVERTISSEMENT LÉGAL — AI Act UE 2024/1689 · RGPD UE 2016/679</strong><br>
+  Ce document a été généré automatiquement par une intelligence artificielle (modèle Claude, Anthropic) à titre <strong>purement indicatif</strong>.
+  Il ne constitue en aucun cas un conseil financier, juridique, comptable ou stratégique au sens des réglementations professionnelles françaises et européennes en vigueur.
+  Toute décision commerciale ou financière prise sur la base de ce document engage la seule et entière responsabilité de l'utilisateur.
+  L'éditeur de l'outil et Anthropic déclinent toute responsabilité pour les préjudices directs ou indirects pouvant résulter de l'utilisation de ce contenu.
+  Ce document ne bénéficie pas de la protection automatique du droit d'auteur (art. L.111-1 CPI) en l'absence d'auteur humain identifiable.
+  Les données financières saisies ont été transmises à l'API Anthropic dans le cadre du Data Privacy Framework UE-USA — Politique de confidentialité : https://www.anthropic.com/legal/privacy
+</div>
+
+</body>
+</html>`;
+}
+
+// ── downloadPDF removed — Word generation handles download ──
+
+// ── Download Word DOCX ────────────────────────────────
+async function downloadWord() {
+  const data = collectData();
+  const policy = generatedPolicyText;
+  if (!policy) { alert('Aucun document généré.'); return; }
+
+  const btn = document.getElementById('downloadWordBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Génération…';
+
+  try {
+    const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
+            BorderStyle, ShadingType, Table, TableRow, TableCell, WidthType,
+            PageNumber, NumberFormat } = docx;
+
+    const date = new Date().toLocaleDateString('fr-FR', { year:'numeric', month:'long', day:'numeric' });
+    const marge_brute = data.ca > 0 ? ((data.ca - data.cmv) / data.ca * 100).toFixed(1) + '%' : 'N/D';
+    const marge_nette = data.ca > 0 ? (data.resultat / data.ca * 100).toFixed(1) + '%' : 'N/D';
+    const bfr = (data.stocks + data.creances - data.dettes).toLocaleString('fr-FR') + ' €';
+
+    // Parse policy text into paragraphs
+    const lines = policy.split('\n');
+    const children = [];
+
+    // Cover / title block
+    children.push(
+      new Paragraph({
+        children: [new TextRun({ text: 'POLITIQUE COMMERCIALE', bold: true, size: 56, color: '0a2a2a', font: 'Playfair Display' })],
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 200, after: 100 },
+      }),
+      new Paragraph({
+        children: [new TextRun({ text: data.company, bold: true, size: 36, color: 'c9a84c' })],
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 80 },
+      }),
+      new Paragraph({
+        children: [new TextRun({ text: `Secteur : ${data.sector}   |   Exercice : ${data.year}   |   Zone : ${data.zone || 'N/D'}`, size: 22, color: '555555' })],
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 60 },
+      }),
+      new Paragraph({
+        children: [new TextRun({ text: `Horizon : ${data.horizon}   |   Émis le : ${date}   |   Généré par Agent IA · Claude`, size: 20, color: '888888' })],
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 60 },
+      }),
+    );
+
+    // KPI table
+    const kpiData = [
+      ['CA Exercice', `${(data.ca/1000).toFixed(0)}K €`],
+      ['Marge Brute', marge_brute],
+      ['Marge Nette', marge_nette],
+      ['Stocks', `${(data.stocks/1000).toFixed(0)}K €`],
+      ['BFR', bfr],
+      ['Rotation Stocks', `${data.rotation} j`],
+    ];
+
+    const kpiCells = kpiData.map(([label, val]) =>
+      new TableCell({
+        children: [
+          new Paragraph({ children: [new TextRun({ text: label, bold: true, size: 16, color: '1a4a4a' })], spacing: { after: 60 } }),
+          new Paragraph({ children: [new TextRun({ text: val, bold: true, size: 28, color: '0a0a0f' })] }),
+        ],
+        margins: { top: 120, bottom: 120, left: 140, right: 140 },
+        shading: { type: ShadingType.SOLID, color: 'f5f0e8' },
+      })
+    );
+
+    children.push(
+      new Paragraph({ children: [], spacing: { before: 200, after: 200 } }),
+      new Table({
+        rows: [new TableRow({ children: kpiCells })],
+        width: { size: 100, type: WidthType.PERCENTAGE },
+      }),
+      new Paragraph({ children: [], spacing: { before: 400, after: 100 } }),
+    );
+
+    // Warning legal notice
+    children.push(
+      new Paragraph({
+        children: [
+          new TextRun({
+            text: '⚠️ Document généré par Intelligence Artificielle (Claude · Anthropic) — AI Act UE 2024/1689. À titre indicatif uniquement. Ne constitue pas un conseil professionnel. Doit être validé par un expert qualifié avant toute décision.',
+            italics: true, size: 18, color: '5a4a00',
+          }),
+        ],
+        shading: { type: ShadingType.SOLID, color: 'fffbe6' },
+        border: {
+          top: { style: BorderStyle.SINGLE, size: 6, color: 'e8d45a' },
+          bottom: { style: BorderStyle.SINGLE, size: 6, color: 'e8d45a' },
+        },
+        spacing: { before: 100, after: 400 },
+      })
+    );
+
+    // Parse body lines
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) { children.push(new Paragraph({ children: [], spacing: { after: 80 } })); continue; }
+
+      // Main numbered section heading: "1. SYNTHÈSE EXÉCUTIVE"
+      if (/^\d+\.\s+[A-ZÀÂÇÉÈÊËÎÏÔÛÙÜŸ]/.test(line)) {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: line, bold: true, size: 32, color: '0a2a2a' })],
+          heading: HeadingLevel.HEADING_1,
+          border: { left: { style: BorderStyle.SINGLE, size: 24, color: 'c9a84c' } },
+          spacing: { before: 400, after: 120 },
+        }));
+      }
+      // Sub-heading: starts with "—" or "–"
+      else if (/^[—–]\s/.test(line)) {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: line, bold: true, size: 24, color: '1a4a4a' })],
+          spacing: { before: 200, after: 80 },
+        }));
+      }
+      // Bullet: starts with "•" or "·"
+      else if (/^[•·]\s/.test(line)) {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: line.replace(/^[•·]\s/, ''), size: 22, color: '2a2a2a' })],
+          bullet: { level: 0 },
+          spacing: { before: 40, after: 40 },
+        }));
+      }
+      // Regular paragraph
+      else {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: line, size: 22, color: '2a2a2a' })],
+          spacing: { before: 80, after: 80 },
+        }));
+      }
+    }
+
+    // Legal footer
+    children.push(
+      new Paragraph({ children: [], spacing: { before: 600 } }),
+      new Paragraph({
+        children: [new TextRun({
+          text: `${data.company} — Politique Commerciale ${data.year} · Document généré par IA (Claude · Anthropic) · ${date} · Usage interne`,
+          size: 16, color: '888888', italics: true,
+        })],
+        alignment: AlignmentType.CENTER,
+        border: { top: { style: BorderStyle.SINGLE, size: 4, color: 'c9a84c' } },
+        spacing: { before: 200 },
+      }),
+      new Paragraph({
+        children: [new TextRun({
+          text: 'Ce document a été généré automatiquement par une IA à titre purement indicatif. Il ne constitue pas un conseil financier, juridique, comptable ou stratégique. L\'éditeur et Anthropic déclinent toute responsabilité pour les préjudices résultant de son utilisation. AI Act UE 2024/1689 · RGPD UE 2016/679.',
+          size: 14, color: 'aaaaaa', italics: true,
+        })],
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 80 },
+      }),
+    );
+
+    const doc = new Document({
+      creator: 'WatremIA · Agent Claude',
+      title: `Politique Commerciale — ${data.company} ${data.year}`,
+      description: `Document généré par Intelligence Artificielle (Claude · Anthropic)`,
+      sections: [{
+        properties: {
+          page: {
+            margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 },
+          },
+        },
+        children,
+      }],
+    });
+
+    const buffer = await Packer.toBuffer(doc);
+    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Politique_Commerciale_WatremIA_${data.company.replace(/\s+/g,'_')}_${data.year}.docx`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+  } catch (err) {
+    console.error('Erreur DOCX:', err);
+    alert('Erreur lors de la génération Word : ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '↓ Télécharger Word (.docx)';
+  }
+}
+
+// ── Reset ──────────────────────────────────────────────
+function reset() {
+  generatedPolicyText = '';
+  pdfBase64 = '';
+  showPanel(1);
+}
+</script>
+</body>
+</html>
